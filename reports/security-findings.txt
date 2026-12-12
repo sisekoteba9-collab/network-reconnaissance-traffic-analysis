@@ -1,0 +1,61 @@
+# NETWORK RECONNAISSANCE & DEFENSIVE TRAFFIC ANALYSIS
+## SECURITY FINDINGS REPORT
+
+### 1. PROJECT OBJECTIVE
+Conduct authorised network reconnaissance and analyse network traffic involving an intentionally vulnerable OWASP BWA target.
+
+### 2. LAB ENVIRONMENT
+- Analyst: Kali Linux — 192.168.71.128
+- Target: OWASP BWA — 192.168.71.129
+- Tools: Nmap, Wireshark, tcpdump, Python and Scapy
+
+### 3. DISCOVERED SERVICES
+- Port 22: SSH — OpenSSH 5.3p1
+- Port 80: HTTP — Apache 2.2.14
+- Port 139: NetBIOS — Samba
+- Port 143: IMAP — Courier
+- Port 443: HTTPS — Apache 2.2.14
+- Port 445: SMB — Samba
+- Port 5001: Java serialization signature identified
+- Port 8080: Apache Tomcat/Coyote
+- Port 8081: Jetty 6.1.25
+
+### 4. PACKET ANALYSIS
+- Total captured packets: 785
+- TCP packets involving target: 575
+- ACK-bearing packets: 286
+- PSH/ACK packets: 113
+- FIN packets: 61
+- SYN/ACK packets: 45
+- SYN requests: 43
+- RST packets: 27
+
+### 5. PORT-LEVEL TRAFFIC COUNTS
+- Port 22: 12 packets
+- Port 80: 164 packets
+- Port 139: 21 packets
+- Port 443: 179 packets
+- Port 445: 14 packets
+- Port 8080: 88 packets
+- Port 8081: 97 packets
+
+These figures represent packets associated with target service ports, not unique connections.
+
+### 6. SECURITY OBSERVATIONS
+- Multiple network services were exposed.
+- Legacy software versions were identified.
+- HTTP, HTTPS, SSH and SMB-related traffic was observed.
+- The Java serialization signature on port 5001 requires further investigation.
+- Traffic counts alone do not establish exploitation or compromise.
+
+### 7. RECOMMENDATIONS
+1. Review exposed services.
+2. Upgrade outdated software where possible.
+3. Restrict administrative access.
+4. Review SMB and NetBIOS exposure.
+5. Monitor network traffic and system logs.
+6. Validate vulnerabilities before assigning severity.
+
+### 8. CONCLUSION
+Authorised reconnaissance and defensive traffic analysis were completed. Python and Scapy automated TCP packet classification and port-level traffic counting.
+
