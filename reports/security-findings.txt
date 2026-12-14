@@ -59,3 +59,34 @@ These figures represent packets associated with target service ports, not unique
 ### 8. CONCLUSION
 Authorised reconnaissance and defensive traffic analysis were completed. Python and Scapy automated TCP packet classification and port-level traffic counting.
 
+9. WIRESHARK PACKET ANALYSIS
+
+Wireshark was used to inspect captured network traffic involving
+the authorised OWASP BWA target.
+
+TCP SYN, SYN/ACK and RST packets were identified using display
+filters. This demonstrated practical TCP connection analysis.
+
+
+10. PYTHON AND SCAPY PACKET ANALYSIS
+
+Python and Scapy automated TCP packet classification and
+port-level traffic counting.
+
+The analyser processed 785 captured packets, including
+575 TCP packets involving the target.
+
+The script completed successfully.
+
+
+11. SECURITY RISKS AND DEFENSIVE RECOMMENDATIONS
+
+- Review outdated software versions and apply security updates.
+- Restrict unnecessary exposed network services.
+- Review SMB and Samba permissions.
+- Enforce strong SSH authentication.
+- Investigate the Java serialization service on port 5001.
+- Review web application security configurations.
+
+These findings identify areas requiring further security
+assessment and do not confirm successful exploitation.
